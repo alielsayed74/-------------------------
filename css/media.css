@@ -1,0 +1,203 @@
+@media screen and (max-width:767px){
+    /* hidde sidebar in this scope */
+    aside{
+        display: none;
+    }
+    /* grid reset in this scope */
+    .container {
+        padding: 0px;
+        margin: 0px;
+        width: 100%;
+        margin: auto;
+        display: grid; 
+        grid-auto-columns: 1fr; 
+        grid-template-columns: 1fr; 
+        grid-template-rows: .5fr 1.4fr 1.1fr 2.8fr 1.2fr 1.8fr 0.95fr 1fr 1.9fr; 
+        gap: 0px 0px; 
+        grid-template-areas: 
+            "modber"
+            "budget"
+            "latestactivites"
+            "Transactiontable"
+            "monthlybills"
+            "overallview"
+            "income_expenses"
+            "summary"
+            "payment";
+    }
+    .modber { grid-area: modber; width: 100%; }
+    .modber .modberinner .modberinnerleft article{
+        display: none;
+    }
+    .modber .modberinner{
+        display: block;
+    }
+    .modber .modberinner .modberinnerright{
+        display: block;
+    }
+    .modber .modberinner .modberinnerleft{
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+    }
+    .modber .modberinner .modberinnerleft #icon4{
+        position: absolute;
+        right: 50px;
+    }
+    .modber .modberinner .modberinnerright #icon2{
+        font-size: 14px;
+        margin: auto;
+        position: absolute;
+        left: 70px;
+        bottom: -40px;
+    }
+
+    .budget { grid-area: budget; }
+    .budgetinner{
+        display: block;
+        margin-block: 5px;
+    }
+    .budgetinnercontainer{
+        width: 100%;
+        margin-block: 10px;
+    }
+    .latestactivites { grid-area: latestactivites; }
+    .transactiontable { grid-area: Transactiontable; }
+    .transactiontable .tableinner{
+        overflow-x: auto;
+    }
+    .monthlybills { grid-area: monthlybills; }
+    .overallview { grid-area: overallview; }
+    .overallview .overinner .overcenter .overcenterrightinner{
+    flex-flow: row wrap;
+    justify-content: space-between;
+    }
+    .overallview .overinner .overone .overoneheader{
+    flex-flow: row wrap;
+    justify-content: space-between;
+    }
+    .income_expenses { grid-area: income_expenses; }
+    .summary { grid-area: summary; }
+    .payment { grid-area: payment; } 
+}
+@media screen and (min-width:768px) and (max-width:1280px){
+    /* fit sidebar in this scope */
+    aside{
+        span{
+            display: none;
+        }
+        width: 70px;
+        padding: 0px;
+        #icon{
+            margin-right: 12px;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+        animation: ani-aside 0.5s;
+    }
+    @keyframes ani-aside {
+        from{
+            width: 240px;
+        }
+        to{
+            width: 70px;
+        }
+        
+    }
+    aside .one ul li:hover:not(:first-child){
+        background-color: rgb(248, 247, 247);
+        border-radius: 10px;
+        cursor: pointer;
+        box-sizing: border-box;
+        padding-left: 30px;
+    }
+    aside .two li:hover{
+        background-color: rgb(248, 247, 247);
+        border-radius: 10px;
+        cursor: pointer;
+        transform: translateX(-10px);
+        padding-inline: 15px;
+        justify-content: center;
+    }
+    /* .container{
+        margin-right: 70px;
+    } */
+    aside .one ul li:first-child{
+        box-sizing: border-box;
+        padding: 0px;
+        padding-left: 30px;
+        padding-right: 10px;
+    }
+    aside article .fa-2x{
+        font-size: 5px;
+    }
+    /* grid reset in this scope */
+    .container {
+        padding: 0px;
+        margin: 0px;
+        width: (100% - 70px);
+        padding-right: 70px;
+        margin: auto;
+        display: grid; 
+        grid-auto-columns: 1fr; 
+        grid-template-columns: 1.5fr 1.5fr; 
+        grid-template-rows: 0.5fr 0.7fr 1.5fr 5fr 1.5fr 3.1fr; 
+        gap: 0px 0px; 
+        grid-template-areas: 
+            "modber modber"
+            "budget budget"
+            "income_expenses latestactivites"
+            "Transactiontable Transactiontable"
+            "summary monthlybills"
+            "overallview payment"; 
+    }
+    .modber { grid-area: modber; }
+    .budget { grid-area: budget; }
+    .Transactiontable { grid-area: Transactiontable; }
+    .Transactiontable table{
+        width: 100%;
+    }
+    .latestactivites { grid-area: latestactivites; }
+    .income_expenses { grid-area: income_expenses; }
+    .income_expenses .incomeinner{
+        margin-top: 0px;
+    }
+    .income_expenses .incomeinner .incomeheader{
+        margin-bottom: 20px;
+    }
+    .income_expenses .incomeinner .incomecenter{
+        
+        margin-bottom: 75px;
+    }
+    .income_expenses .incomeinner .incomelower{
+        margin-block: 65px;
+    }
+    .monthlybills { grid-area: monthlybills; }
+    .summary {
+        grid-area: summary;
+        margin-top: 0px;
+    }
+    .summary .suinner .sucenter{
+        margin-block: 33px;
+    }
+    .overallview { grid-area: overallview; }
+    .payment { grid-area: payment;
+    height: fit-content;
+    }
+
+}
+@media screen and (min-width:1280px){
+    /* fit sidebar in this scope */
+    aside{
+        width: 240px;
+        animation: ani-aside2 0.5s;
+    }
+    @keyframes ani-aside2 {
+        from{
+            width: 70px;
+        }
+        to{
+            width: 240px;
+        }
+    }
+}
